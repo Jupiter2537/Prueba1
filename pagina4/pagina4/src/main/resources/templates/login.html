@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"> 
+<!-- Indica que este es un documento HTML5 y que usará el motor de plantillas Thymeleaf (xmlns:th). -->
+<head>
+    <meta charset="UTF-8">
+    <!-- Define la codificación de caracteres como UTF-8 para soportar acentos y caracteres especiales. -->
+
+    <title>Login | MrTaco</title>
+    <!-- Título de la pestaña del navegador. -->
+
+    <!-- Bootstrap (framework CSS para estilos y estructura visual responsiva) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Fuente personalizada desde Google Fonts (familia Quicksand) -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Archivo de estilos propio del proyecto (ubicado en /css/styles.css) -->
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    
+    <style>
+        /* Estilos internos específicos para la página de inicio de sesión */
+
+        /* Fondo degradado y tipografía */
+        body {
+            background: linear-gradient(180deg, #f3ece7 0%, #e8d5c4 100%);
+            font-family: 'Quicksand', 'Segoe UI', sans-serif;
+        }
+
+        /* Título principal */
+        h2 {
+            color: #4e342e;
+            font-weight: 700;
+        }
+
+        /* Tarjeta que contiene el formulario */
+        .card {
+            background-color: #fff7f0;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(90, 56, 32, 0.15);
+        }
+
+        /* Etiquetas de los campos del formulario */
+        .form-label {
+            color: #5d4037;
+            font-weight: 600;
+        }
+
+        /* Campos de texto del formulario */
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid #d7b89c;
+            transition: box-shadow 0.3s ease;
+        }
+
+        /* Efecto al enfocar los campos (focus) */
+        .form-control:focus {
+            border-color: #8d6e63;
+            box-shadow: 0 0 8px rgba(141, 110, 99, 0.3);
+        }
+
+        /* Botón de iniciar sesión */
+        .btn-cafe {
+            background-color: #8d6e63;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        /* Efecto al pasar el mouse sobre el botón */
+        .btn-cafe:hover {
+            background-color: #6d4c41;
+            transform: scale(1.05);
+        }
+
+        /* Enlace de registro con estilo café */
+        a.text-cafe {
+            color: #8d6e63;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Efecto hover sobre el enlace de registro */
+        a.text-cafe:hover {
+            color: #6d4c41;
+        }
+
+        /* Estilo general para alertas */
+        .alert {
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Contenedor principal centrado -->
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Inicio de Sesión - MrTaco</h2>
+        <!-- Título centrado en la parte superior -->
+
+        <!-- Tarjeta que contiene el formulario de login -->
+        <div class="card p-4 mx-auto" style="max-width: 400px;">
+            <!-- Formulario de inicio de sesión que envía los datos por POST a la ruta /login -->
+            <form action="/login" method="post">
+
+                <!-- Campo de correo electrónico -->
+                <div class="mb-3">
+                    <label class="form-label">Correo electrónico</label>
+                    <input type="email" class="form-control" name="correo" required>
+                </div>
+
+                <!-- Campo de contraseña -->
+                <div class="mb-3">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" name="contraseña" required>
+                </div>
+
+                <!-- Botón para enviar el formulario -->
+                <button type="submit" class="btn btn-cafe w-100">Iniciar sesión</button>
+            </form>
+
+            <!-- Enlace a la página de registro -->
+            <p class="text-center mt-3">¿No tienes cuenta?
+                <a href="/registro" class="text-cafe">Regístrate aquí</a>
+            </p>
+
+            <!-- Muestra mensaje de error si el login falla -->
+            <div th:if="${error}" class="alert alert-danger text-center mt-3" th:text="${error}"></div>
+
+            <!-- Muestra mensaje de éxito si se registró correctamente -->
+            <div th:if="${mensaje}" class="alert alert-success text-center mt-3" th:text="${mensaje}"></div>
+        </div>
+    </div>
+</body>
+</html>

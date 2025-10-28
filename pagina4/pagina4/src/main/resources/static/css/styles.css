@@ -1,0 +1,285 @@
+/* 
+   IMPORTACIÓN DE FUENTES
+  */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+/* Se importa la fuente “Quicksand” desde Google Fonts, en tres pesos:
+   - 400: normal
+   - 600: semi-negrita
+   - 700: negrita */
+
+
+/* 
+   ESTILOS GENERALES DEL DOCUMENTO*/
+body {
+    font-family: 'Quicksand', 'Segoe UI', sans-serif; /* Fuente principal */
+    background-color: #f3ece7; /* Fondo general en tono beige claro */
+    color: #3b2f2f; /* Color del texto: marrón oscuro */
+    margin: 0; /* Elimina el margen predeterminado del navegador */
+    padding: 0; /* Elimina el relleno predeterminado del navegador */
+}
+/*Padding = espacio dentro → entre contenido y borde.
+  Margin = espacio fuera → entre borde y otros elementos.
+ */
+
+
+/* 
+   TÍTULOS (Encabezados h1, h2, h3)
+ */
+h1, h2, h3 {
+    font-weight: 700; /* Peso de fuente negrita para resaltar los títulos */
+    color: #4e342e; /* Color marrón cacao para armonizar con el fondo beige */
+}
+
+
+/* 
+   TARJETAS DE TACOS
+  */
+.card.taco-card {
+    background-color: #fff7f0; /* Color de fondo crema para la tarjeta */
+    border-radius: 15px; /* Bordes redondeados de la tarjeta */
+    overflow: hidden; /* Oculta contenido que sobresalga de los bordes */
+    box-shadow: 0 4px 12px rgba(90, 56, 32, 0.15); /* Sombra suave para dar profundidad */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transición suave en hover */
+}
+
+/* Efecto al pasar el cursor por encima de la tarjeta */
+.card.taco-card:hover {
+    transform: translateY(-5px); /* Mueve ligeramente la tarjeta hacia arriba */
+    box-shadow: 0 10px 25px rgba(90, 56, 32, 0.25); /* Sombra más pronunciada */
+}
+
+
+/*
+   IMÁGENES DENTRO DE LAS TARJETAS
+   */
+.card img {
+    width: 100%; /* Ocupa todo el ancho del contenedor */
+    height: 200px; /* Altura fija de las imágenes */
+    object-fit: cover; /* La imagen se recorta sin deformarse */
+    object-position: center; /* Centra la parte visible de la imagen */
+    border-bottom: 2px solid #d7b89c; /* Borde inferior decorativo */
+}
+
+
+/* 
+   BANNER PRINCIPAL (Carrusel de imágenes principal)
+    */
+.banner-container {
+    width: 100%; /* Ocupa todo el ancho disponible */
+    max-width: 1200px; /* Limita el ancho máximo del banner */
+    margin: 0 auto 30px auto; /* Centra el banner y deja margen inferior */
+    border-radius: 15px; /* Bordes redondeados */
+    overflow: hidden; /* Oculta lo que sobresalga de los bordes */
+    position: relative; /* Posición relativa para manejar elementos internos */
+    box-shadow: 0 4px 15px rgba(139, 69, 19, 0.15); /* Sombra cálida */
+}
+
+
+/* 
+   IMÁGENES DEL CARRUSEL
+  */
+.carousel-item img {
+    width: 100%; /* Imagen ocupa todo el ancho del carrusel */
+    height: 420px; /* Altura fija */
+    object-fit: contain; /* Escala sin recortar ni deformar */
+    background: linear-gradient(180deg, #f3ece7 0%, #e8d5c4 100%); /* Fondo degradado cálido */
+    display: block; /* Quita el espacio blanco inferior de imágenes inline */
+    margin: 0 auto; /* Centra la imagen horizontalmente */
+}
+
+
+/*
+   CONTROLES DEL CARRUSEL (flechas)
+    */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: invert(0.6); /* Cambia el color de los íconos para destacar sobre fondo claro */
+}
+
+
+/* 
+   PIE DE PÁGINA (FOOTER)
+    */
+.footer {
+    background-color: #4e342e; /* Fondo marrón oscuro */
+    color: #f9f4f0; /* Texto en tono claro */
+    text-align: center; /* Centra el texto del pie de página */
+    padding: 20px 0; /* Espaciado interno arriba y abajo */
+    margin-top: 50px; /* Espacio superior respecto al contenido previo */
+    font-size: 0.95rem; /* Tamaño de fuente ligeramente más pequeño */
+}
+
+
+/* 
+   BOTONES (CLASES DE BOOTSTRAP PERSONALIZADAS)
+    */
+
+/* Botones principales */
+.btn-success {
+    background-color: #8d6e63; /* Marrón claro */
+    border: none; /* Quita el borde predeterminado */
+    border-radius: 10px; /* Bordes redondeados */
+    font-weight: 600; /* Texto seminegrita */
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Transición suave */
+}
+
+/* Efecto hover en botones principales */
+.btn-success:hover {
+    background-color: #6d4c41; /* Tono más oscuro en hover */
+    transform: scale(1.05); /* Aumenta el tamaño ligeramente */
+}
+
+/* Botones con borde (outline) */
+.btn-outline-success {
+    border: 2px solid #8d6e63; /* Borde marrón */
+    color: #8d6e63; /* Texto marrón */
+    border-radius: 10px; /* Bordes redondeados */
+    transition: all 0.3s ease; /* Transición suave */
+}
+
+/* Hover de los botones con borde */
+.btn-outline-success:hover {
+    background-color: #8d6e63; /* Fondo marrón */
+    color: white; /* Texto blanco */
+}
+
+
+/* 
+   TARJETAS DE TACOS (estructura interna)
+   */
+.taco-card {
+    display: flex; /* Usa flexbox para el contenido interno */
+    flex-direction: column; /* Ordena los elementos en columna */
+    justify-content: space-between; /* Distribuye espacio entre ellos */
+    height: 100%; /* Ocupa toda la altura disponible */
+}
+
+/* Título del taco dentro de la tarjeta */
+.taco-card h5 {
+    min-height: 48px; /* Altura mínima para uniformar el diseño */
+    color: #5d4037; /* Color marrón medio */
+}
+
+/* Descripción del taco */
+.taco-card p.text-muted {
+    min-height: 50px; /* Altura mínima del texto descriptivo */
+    color: #6d4c41; /* Marrón suave */
+}
+
+/* Botón de la tarjeta */
+.taco-card .btn-success {
+    margin-top: auto; /* Empuja el botón al final del contenedor */
+}
+
+
+/* 
+   TEXTOS Y ELEMENTOS PERSONALIZADOS 
+   */
+.text-success {
+    color: #6d4c41 !important; /* Reemplaza el verde de Bootstrap por marrón */
+}
+
+/* Botones outline  */
+.btn-outline-success {
+    border-color: #8d6e63 !important; /* Borde marrón */
+    color: #8d6e63 !important; /* Texto marrón */
+}
+
+.btn-outline-success:hover {
+    background-color: #8d6e63 !important; /* Fondo marrón en hover */
+    color: white !important; /* Texto blanco */
+}
+
+
+/* 
+   TABLAS (estilos generales)
+   */
+.table-success {
+    background-color: #f7ebe3 !important; /* Fondo beige claro  */
+}
+
+
+/* 
+   BURBUJA DEL CARRITO (ícono redondo con número)
+ */
+.badge.rounded-pill {
+    background-color: #8d6e63 !important; /* Fondo marrón */
+    color: white !important; /* Texto blanco */
+}
+
+
+/* 
+   ENCABEZADO (NAVBAR)
+   */
+.navbar.bg-white {
+    background-color: #fff7f0 !important; /* Fondo crema */
+    border-bottom: 2px solid #e0c9b7; /* Línea inferior decorativa */
+}
+
+/* Enlaces del encabezado */
+.navbar a,
+.navbar .text-success {
+    color: #6d4c41 !important; /* Marrón medio */
+}
+
+/* Efecto hover en enlaces */
+.navbar a:hover {
+    color: #4e342e !important; /* Marrón más oscuro */
+}
+
+
+/* 
+   TABLAS Y FORMULARIOS 
+   */
+
+/* Filas impares de la tabla */
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #f9f4f0 !important; /* Beige claro */
+}
+
+/* Campos de formulario */
+.form-control {
+    border: 1px solid #c7a98a !important; /* Borde beige suave */
+    border-radius: 8px; /* Bordes redondeados */
+}
+
+/* Formularios en general */
+form {
+    box-shadow: 0 2px 8px rgba(90, 56, 32, 0.1); /* Sombra ligera */
+    border-radius: 10px; /* Bordes redondeados */
+    padding: 8px; /* Espaciado interno */
+    background-color: #fffaf5; /* Fondo ligeramente crema */
+}
+
+
+/* 
+   ENCABEZADO DE TABLAS
+    */
+.table thead,
+.table thead tr,
+.table thead th {
+    background-color: #f7ebe3 !important; /* Fondo beige claro */
+    color: #4e342e !important; /* Texto marrón oscuro */
+    border-bottom: 2px solid #d7b89c !important; /* Línea inferior */
+}
+
+/* Asegura que las tablas "table-success" también mantengan este color */
+.table-success thead th,
+.table-success thead {
+    background-color: #f7ebe3 !important;
+    color: #4e342e !important;
+}
+
+/* Bordes de las celdas */
+.table td, .table th {
+    border-color: #e0c9b7 !important; /* Color de borde suave */
+}
+
+/* Alternancia de colores en las filas de las tablas */
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #fffaf5 !important; /* Fondo claro */
+}
+
+.table-striped > tbody > tr:nth-of-type(even) {
+    background-color: #f9f4f0 !important; /* Fondo ligeramente más oscuro */
+}

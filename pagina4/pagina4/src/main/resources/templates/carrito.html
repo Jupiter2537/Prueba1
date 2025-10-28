@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MrTaco | Carrito</title>
+
+    <!-- Importa Bootstrap para los estilos predeterminados -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Enlace al archivo de estilos personalizados -->
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+
+    <!-- Importa los íconos de Bootstrap (como el del carrito, clipboard, etc.) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+
+<body>
+<!-- ======= ENCABEZADO / HEADER ======= -->
+<header class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+    <div class="container d-flex align-items-center justify-content-between">
+
+        <!-- LOGO o nombre del sitio -->
+        <a href="/" class="text-decoration-none d-flex align-items-center gap-2">
+            <h2 class="text-success fw-bold mb-0">MrTaco</h2>
+        </a>
+
+        <!-- SECCIÓN DERECHA DEL ENCABEZADO -->
+        <div class="d-flex align-items-center gap-3">
+
+            <!-- Muestra el nombre del usuario activo y el botón de cerrar sesión -->
+            <div th:if="${usuarioActivo != null}" class="d-flex align-items-center gap-2">
+                <span class="me-2 text-success fw-semibold"
+                      th:text="'Bienvenido, ' + ${usuarioActivo.nombre} + ' '"></span>
+                <a href="/logout" class="btn btn-outline-danger btn-sm">Cerrar sesión</a>
+            </div>
+
+            <!-- Si no hay usuario activo, muestra el botón para iniciar sesión -->
+            <div th:if="${usuarioActivo == null}">
+                <a href="/login" class="btn btn-outline-success">Iniciar sesión</a>
+            </div>
+
+            <!-- ÍCONO DEL CARRITO DE COMPRAS -->
+            <a th:if="${usuarioActivo != null}" href="/carrito"
+               class="position-relative ms-2 carrito-icon" style="display:inline-block;">
+                <!-- Imagen del carrito -->
+                <img src="https://cdn-icons-png.flaticon.com/512/3144/3144456.png"
+                     alt="Carrito" width="28">
+                <!-- Muestra la cantidad total de productos en el carrito -->
+                <span class="badge rounded-pill position-absolute"
+                      style="top:-6px; right:-6px; background-color:#198754; color:white; padding:4px 6px; font-size:0.75rem;"
+                      th:text="${carrito != null ? carrito.totalCantidad : 0}">0</span>
+            </a>
+
+            <!-- Botón para ver pedidos confirmados (solo si hay pedidos) -->
+            <a th:if="${#lists.size(pedidosConfirmados) > 0}" href="/pedidos"
+               class="btn btn-outline-secondary btn-sm ms-2">
+                <i class="bi bi-clipboard-check me-1"></i> Ver pedidos confirmados
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- ======= CONTENIDO PRINCIPAL ======= -->
+<main class="container mt-5 pt-5">
+    <h1 class="text-center text-success mb-4">Tu pedido</h1>
+
+    <!-- Muestra mensaje si el carrito está vacío -->
+    <div th:if="${#lists.size(items) == 0}" class="text-center">
+        <p class="text-muted">Tu carrito está vacío</p>
+        <a href="/" class="btn btn-success">Volver al menú</a>
+    </div>
+
+    <!-- Si el carrito tiene productos -->
+    <div th:if="${#lists.size(items) > 0}">
+        <table class="table table-striped text-center">
+            <thead class="table-success">
+                <tr>
+                    <th>Taco</th>
+                    <th>Tamaño</th>
+                    <th>Cantidad</th>
+                    <th>Precio unitario</th>
+                    <th>Total</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- Recorre la lista de items del carrito -->
+                <tr th:each="item : ${items}">
+                    <!-- Nombre del taco -->
+                    <td th:text="${item.opcion.nombre}"></td>
+                    <!-- Tamaño del taco -->
+                    <td th:text="${item.opcion.tamaño}"></td>
+
+                    <!-- Campo para modificar la cantidad de tacos -->
+                    <td>
+                        <form action="/actualizar" method="post"
+                              class="d-flex justify-content-center align-items-center gap-2">
+                            <!-- Identificadores ocultos del producto -->
+                            <input type="hidden" name="id" th:value="${item.opcion.id}">
+                            <input type="hidden" name="tamaño" th:value="${item.opcion.tamaño}">
+                            <!-- Campo para ingresar nueva cantidad -->
+                            <input type="number" name="cantidad" th:value="${item.cantidad}" min="1"
+                                   class="form-control w-50">
+                            <!-- Botón para actualizar -->
+                            <button type="submit" class="btn btn-outline-success btn-sm">
+                                <i class="bi bi-arrow-repeat"></i>
+                            </button>
+                        </form>
+                    </td>
+
+                    <!-- Precio unitario -->
+                    <td th:text="'$' + ${#numbers.formatInteger(item.opcion.precio, 0, 'POINT')}"></td>
+                    <!-- Total del producto (precio * cantidad) -->
+                    <td th:text="'$' + ${#numbers.formatInteger(item.opcion.precio * item.cantidad, 0, 'POINT')}"></td>
+
+                    <!-- Botón para eliminar producto -->
+                    <td>
+                        <form action="/eliminar" method="post">
+                            <input type="hidden" name="id" th:value="${item.opcion.id}">
+                            <input type="hidden" name="tamaño" th:value="${item.opcion.tamaño}">
+                            <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Total general y botones de acción -->
+        <div class="text-center mt-4">
+            <h3 class="text-success">
+                Total: <span th:text="'$' + ${#numbers.formatInteger(total, 0, 'POINT')}"></span>
+            </h3>
+
+            <div class="mt-4">
+                <!-- Volver al menú -->
+                <a href="/" class="btn btn-outline-success me-3">Seguir comprando</a>
+                <!-- Confirmar pedido -->
+                <a href="/confirmar" class="btn btn-success me-3">Confirmar pedido</a>
+                <!-- Cancelar todo el carrito -->
+                <a href="/cancelar" class="btn btn-outline-danger">Cancelar pedido</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ======= PIE DE PÁGINA ======= -->
+<footer class="footer mt-5 text-center py-3 bg-light text-muted">
+    <p class="mb-0">MrTaco - Medellín | Contacto: 300 555 5555 | @MrTacoOficial</p>
+</footer>
+
+</body>
+</html>

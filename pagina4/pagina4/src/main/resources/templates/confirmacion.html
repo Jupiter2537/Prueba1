@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!-- Configuración del documento -->
+    <meta charset="UTF-8">
+    <title>Confirmación del Pedido | MrTaco</title>
+
+    <!-- Importa Bootstrap para usar sus clases y estilos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Importa la fuente Poppins desde Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos personalizados para darle una apariencia cálida y elegante -->
+    <style>
+        /* Estilo general del cuerpo */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f3ef; /* Fondo beige suave */
+            color: #4b3f2f; /* Texto marrón oscuro */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Barra de navegación superior */
+        header.navbar {
+            background-color: #fff8f0 !important; /* Blanco cálido */
+            border-bottom: 2px solid #d6bfa7;
+        }
+
+        /* Colores para los títulos */
+        h1, h2, h3, h5 {
+            color: #8b5e3c; /* Marrón dorado */
+            font-weight: 700;
+        }
+
+        /* Botón principal de color marrón claro */
+        .btn-success {
+            background-color: #a06a42;
+            border-color: #a06a42;
+            font-weight: 600;
+        }
+
+        /* Hover del botón principal */
+        .btn-success:hover {
+            background-color: #8b5e3c;
+            border-color: #8b5e3c;
+        }
+
+        /* Botón con borde marrón */
+        .btn-outline-success {
+            color: #a06a42;
+            border-color: #a06a42;
+            font-weight: 600;
+        }
+
+        /* Hover del botón con borde */
+        .btn-outline-success:hover {
+            background-color: #a06a42;
+            color: white;
+        }
+
+        /* Pie de página */
+        .footer {
+            background-color: #3e2d20;
+            color: #f7f3ef;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 60px;
+            font-weight: 500;
+        }
+
+        /* Estilo para las tarjetas de productos */
+        .border.rounded.p-3.mb-3.shadow-sm.bg-light {
+            background-color: #fffaf5 !important;
+            border-color: #d6bfa7 !important;
+        }
+
+        /* Título principal en marrón claro */
+        h1.text-success {
+            color: #a06a42 !important;
+        }
+
+        /* Estilos de los enlaces */
+        a {
+            text-decoration: none;
+        }
+
+        a:hover {
+            opacity: 0.8;
+        }
+
+        /* Nombre de la marca en la barra */
+        h2.text-success {
+            color: #8b5e3c !important;
+        }
+
+        /* Color de fondo para el badge del carrito */
+        .badge {
+            background-color: #a06a42 !important;
+        }
+    </style>
+</head>
+
+<body>
+<!-- ======= ENCABEZADO ======= -->
+<header class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+    <div class="container d-flex align-items-center justify-content-between">
+        <!-- Nombre o logo que redirige al inicio -->
+        <a href="/" class="text-decoration-none d-flex align-items-center gap-2">
+            <h2 class="text-success fw-bold mb-0">MrTaco</h2>
+        </a>
+
+        <!-- Sección derecha del encabezado -->
+        <div class="d-flex align-items-center gap-3">
+            <!-- Si el usuario está activo, se muestra su nombre y el botón para cerrar sesión -->
+            <div th:if="${usuarioActivo != null}" class="d-flex align-items-center gap-2">
+                <span class="me-2 fw-semibold" th:text="'Gracias, ' + ${usuarioActivo.nombre} + ' '"></span>
+                <a href="/logout" class="btn btn-outline-danger btn-sm">Cerrar sesión</a>
+            </div>
+
+            <!-- Icono del carrito, visible solo si el usuario ha iniciado sesión -->
+            <a th:if="${usuarioActivo != null}" href="/carrito" class="position-relative ms-2" style="display:inline-block;">
+                <img src="https://cdn-icons-png.flaticon.com/512/3144/3144456.png" width="28" alt="Carrito">
+                <!-- Muestra la cantidad total de productos en el carrito -->
+                <span class="badge rounded-pill position-absolute"
+                      style="top: -6px; right: -6px; padding:4px 6px; font-size:0.75rem;"
+                      th:text="${carrito != null ? carrito.totalCantidad : 0}">0</span>
+            </a>
+
+            <!-- Botón para ver pedido confirmado, solo aparece si ya existe -->
+            <a th:if="${#lists.size(pedidosConfirmados) > 0}" href="/pedidos"
+               class="btn btn-outline-secondary btn-sm ms-2">
+                <i class="bi bi-clipboard-check me-1"></i> Ver pedido confirmado
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- ======= CONTENIDO PRINCIPAL ======= -->
+<main class="container mt-5 pt-5 text-center">
+    <!-- Mensaje de confirmación -->
+    <h1 class="mb-4">¡Pedido confirmado!</h1>
+
+    <!-- Dirección de entrega y tipo de pago -->
+    <p class="lead" th:if="${usuarioActivo != null}"
+       th:text="'Tu pedido será entregado en ' + ${usuarioActivo.direccion} + '. Pago contra entrega.'"></p>
+
+    <!-- Lista de productos del pedido -->
+    <div class="mt-4 mb-3">
+        <!-- Recorre los productos del pedido -->
+        <div th:each="item : ${items}" class="border rounded p-3 mb-3 shadow-sm bg-light">
+            <h5 th:text="${item.opcion.nombre}" class="fw-bold"></h5>
+            <p th:text="'Tamaño: ' + ${item.opcion.tamaño}"></p>
+            <p th:text="'Cantidad: ' + ${item.cantidad}"></p>
+            <p th:text="'Subtotal: $' + ${#numbers.formatInteger(item.opcion.precio * item.cantidad, 0, 'POINT')}"></p>
+        </div>
+    </div>
+
+    <!-- Total del pedido -->
+    <h3 class="mt-4">Total a pagar:
+        <span th:text="'$' + ${#numbers.formatInteger(total, 0, 'POINT')}"></span>
+    </h3>
+
+    <!-- Botones de navegación -->
+    <div class="mt-4">
+        <a href="/" class="btn btn-outline-success">Volver al inicio</a>
+        <a href="/pedidos" class="btn btn-success">Ver pedido confirmado</a>
+    </div>
+</main>
+
+<!-- ======= PIE DE PÁGINA ======= -->
+<footer class="footer mt-5">
+    <p>MrTaco | Gracias por preferirnos | Entregas rápidas y seguras</p>
+</footer>
+</body>
+</html>
